@@ -1,0 +1,247 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --skoleom-lime: #a8ff35;
+  --skoleom-orange: #ff6b35;
+  --skoleom-yellow: #ffd600;
+  --skoleom-blue: #0033ff;
+  /* Dégradé maquette — gros texte Anton */
+  --skoleom-gradient-display-a: #faee21;
+  --skoleom-gradient-display-b: #6fe600;
+  --skoleom-gradient-display-c: #00ffff;
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', system-ui, sans-serif;
+  background: #050505;
+  color: #fff;
+  overflow-x: hidden;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #a8ff35 0%, #ff6b35 100%);
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #ff6b35 0%, #a8ff35 100%);
+}
+
+/* Cartes Nouveautés : pas de barre verte animée sur le défilement du texte */
+.nouveautes-card-desc {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.12) transparent;
+}
+.nouveautes-card-desc::-webkit-scrollbar {
+  width: 4px;
+}
+.nouveautes-card-desc::-webkit-scrollbar-track {
+  background: transparent;
+}
+.nouveautes-card-desc::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 4px;
+}
+.nouveautes-card-desc::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+/* Selection */
+::selection {
+  background: var(--skoleom-lime);
+  color: #000;
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10;
+  }
+
+  .glass-strong {
+    @apply bg-black/40 backdrop-blur-2xl border border-white/10;
+  }
+
+  /* Titres display / Anton — dégradé linéaire 135° (maquette : #faee21 → #6fe600 → #00ffff) */
+  .text-gradient {
+    background: linear-gradient(
+      135deg,
+      var(--skoleom-gradient-display-a) 0%,
+      var(--skoleom-gradient-display-b) 48%,
+      var(--skoleom-gradient-display-c) 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Variante verticale 180° — même palette */
+  .text-gradient-vertical {
+    background: linear-gradient(
+      180deg,
+      var(--skoleom-gradient-display-a) 0%,
+      var(--skoleom-gradient-display-b) 50%,
+      var(--skoleom-gradient-display-c) 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Variante radiale centrée — même palette */
+  .text-gradient-radial {
+    background: radial-gradient(
+      circle at 50% 50%,
+      var(--skoleom-gradient-display-a) 0%,
+      var(--skoleom-gradient-display-b) 52%,
+      var(--skoleom-gradient-display-c) 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Radiale coin haut-gauche (0% 0%) — même palette */
+  .text-gradient-radial-tl {
+    background: radial-gradient(
+      circle at 0% 0%,
+      var(--skoleom-gradient-display-a) 0%,
+      var(--skoleom-gradient-display-b) 52%,
+      var(--skoleom-gradient-display-c) 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Linéaire 90° — même palette */
+  .text-gradient-horizontal {
+    background: linear-gradient(
+      90deg,
+      var(--skoleom-gradient-display-a) 0%,
+      var(--skoleom-gradient-display-b) 50%,
+      var(--skoleom-gradient-display-c) 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .text-gradient-warm {
+    background: linear-gradient(90deg, #ff6b35 0%, #ffd600 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .btn-primary {
+    @apply px-7 py-3.5 rounded-full font-semibold bg-white text-black
+           hover:bg-skoleom-lime transition-all duration-300
+           hover:shadow-[0_0_40px_rgba(168,255,53,0.6)]
+           active:scale-95;
+  }
+
+  .btn-ghost {
+    @apply px-7 py-3.5 rounded-full font-semibold border border-white/20
+           hover:bg-white/10 transition-all duration-300 backdrop-blur-md
+           active:scale-95;
+  }
+
+  .btn-skoleom {
+    @apply px-7 py-3.5 rounded-full font-bold bg-gradient-to-r from-skoleom-lime to-skoleom-yellow
+           text-black hover:shadow-[0_0_60px_rgba(168,255,53,0.5)]
+           transition-all duration-300 active:scale-95;
+  }
+
+  .card-hover {
+    @apply transition-all duration-500 hover:scale-[1.03] hover:-translate-y-1
+           hover:shadow-[0_30px_60px_rgba(168,255,53,0.15)];
+  }
+
+  .display-text {
+    font-family: 'Anton', sans-serif;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 0.92;
+  }
+
+  .grain-overlay {
+    position: relative;
+  }
+  .grain-overlay::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+    pointer-events: none;
+    mix-blend-mode: overlay;
+  }
+
+  /* Capsule pulsing dot */
+  .capsule-dot {
+    @apply absolute w-4 h-4 rounded-full bg-skoleom-lime cursor-pointer
+           shadow-[0_0_20px_rgba(168,255,53,0.9)];
+  }
+  .capsule-dot::before {
+    content: '';
+    @apply absolute inset-0 rounded-full bg-skoleom-lime animate-ping;
+  }
+
+  /* OTT Platform marquee row */
+  .marquee-track {
+    animation: marquee 35s linear infinite;
+  }
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* Bandeau marques : défilement horizontal natif sans barre visible */
+  .marquee-x-scroll {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .marquee-x-scroll::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Light mode */
+html.light body {
+  background: #fafafa;
+  color: #050505;
+}
+html.light .glass {
+  @apply bg-black/5 backdrop-blur-xl border border-black/10;
+}
+html.light .glass-strong {
+  @apply bg-white/80 backdrop-blur-2xl border border-black/10;
+}
+html.light .btn-primary {
+  @apply bg-black text-white hover:bg-skoleom-orange;
+}
+html.light .btn-ghost {
+  @apply border-black/20 text-black hover:bg-black/5;
+}
